@@ -59,7 +59,7 @@ func (s *EscortService) ConfirmWindow(ctx context.Context, windowID string) erro
 		return err
 	}
 	for _, slot := range slots {
-		if slot.Status == berthing.SlotLocked {
+		if slot.Status == berthing.SlotPending {
 			slot.ConfirmEscort()
 			if err := s.store.SaveSlot(ctx, slot); err != nil {
 				return err
